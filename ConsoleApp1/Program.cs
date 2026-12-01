@@ -62,29 +62,80 @@
 //}
 
 
-string username = "alperen";
-int password = 12345;
+//string username = "alperen";
+//string password = "12345";
 
-Console.WriteLine("Kullanıcı Adı: ");
-string inputUsername = Console.ReadLine();
+//Console.WriteLine("Kullanıcı Adı: ");
+//string inputUsername = Console.ReadLine();
 
-Console.WriteLine("Şifre: ");
-int inputPassword = Convert.ToInt32(Console.ReadLine());
+//Console.WriteLine("Şifre: ");
+//string inputPassword = Console.ReadLine();
 
-if ( inputUsername == username && inputPassword == password)
-{
-    Console.WriteLine("Giriş Başarılı! Hoşgeldiniz");
+//if ( inputUsername == username && inputPassword == password)
+//{
+//    Console.WriteLine("Giriş Başarılı! Hoşgeldiniz");
+//}
+
+//else if ( inputUsername == username && inputPassword != password)
+//{     
+//    Console.WriteLine("Şifre Hatalı! Lütfen tekrar deneyiniz.");
+//}
+//else if ( inputUsername != username && inputPassword == password)
+//{
+//    Console.WriteLine("Kullanıcı Adı Hatalı! Lütfen tekrar deneyiniz.");
+//}
+//else
+//{
+//    Console.WriteLine("Kullanıcı Adı ve Şifre Hatalı! Lütfen tekrar deneyiniz.");
+//}
+
+Console.WriteLine("ALPERENBANKA HOŞGELDİNİZ...");
+Console.WriteLine("Lütfen yapmak istediğiniz işlemi seçiniz: ");
+
+Console.WriteLine();
+
+double balance = 10000;
+
+Console.WriteLine("1- Para Çekme");
+Console.WriteLine("2- Para Yatırma");
+Console.WriteLine("3- Bakiye Görüntüleme");
+
+Console.WriteLine();
+
+int choice = Convert.ToInt32(Console.ReadLine());   
+
+if (choice == 1)
+
+    { Console.WriteLine("Çekmek İstediğiniz Tutarı Giriniz: "); 
+    double withdrawAmount = Convert.ToDouble(Console.ReadLine()); 
+
+    if (withdrawAmount < 0)
+    {
+        Console.WriteLine("Geçersiz Tutar! İşlem Başarısız.");
+    }
+    else if (withdrawAmount > balance)
+    {
+        Console.WriteLine("Yetersiz Bakiye! İşlem Başarısız.");
+    }
+    else
+    {
+        balance -= withdrawAmount;
+        Console.WriteLine($"İşlem Başarılı! Kalan Bakiye: {balance}");
+    }
+
 }
 
-else if ( inputUsername == username && inputPassword != password)
-{     
-    Console.WriteLine("Şifre Hatalı! Lütfen tekrar deneyiniz.");
+else if (choice == 2)
+{ Console.WriteLine("Lütfen Yatırmak İstediğiniz Tutarı Giriniz: "); 
+    double depositAmount = Convert.ToDouble(Console.ReadLine());
+    balance += depositAmount;
+    Console.WriteLine($"İşlem Başarılı! Yeni Bakiye: {balance}");
 }
-else if ( inputUsername != username && inputPassword == password)
+else if (choice == 3)
 {
-    Console.WriteLine("Kullanıcı Adı Hatalı! Lütfen tekrar deneyiniz.");
+    Console.WriteLine($"Mevcut Bakiye: {balance}");
 }
 else
 {
-    Console.WriteLine("Kullanıcı Adı ve Şifre Hatalı! Lütfen tekrar deneyiniz.");
+    Console.WriteLine("Geçersiz Seçim! Lütfen 1, 2 veya 3 numaralı işlemlerden birini seçiniz.");
 }
