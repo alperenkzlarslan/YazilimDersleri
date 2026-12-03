@@ -89,6 +89,71 @@
 //    Console.WriteLine("Kullanıcı Adı ve Şifre Hatalı! Lütfen tekrar deneyiniz.");
 //}
 
+//Console.WriteLine("ALPERENBANKA HOŞGELDİNİZ...");
+//Console.WriteLine("Lütfen yapmak istediğiniz işlemi seçiniz: ");
+
+//Console.WriteLine();
+
+//double balance = 10000;
+
+//Console.WriteLine("1- Para Çekme");
+//Console.WriteLine("2- Para Yatırma");
+//Console.WriteLine("3- Bakiye Görüntüleme");
+
+//Console.WriteLine();
+
+//int choice = Convert.ToInt32(Console.ReadLine());   
+
+//if (choice == 1)
+
+//    { Console.WriteLine("Çekmek İstediğiniz Tutarı Giriniz: "); 
+//    double withdrawAmount = Convert.ToDouble(Console.ReadLine()); 
+
+//    if (withdrawAmount < 0)
+//    {
+//        Console.WriteLine("Geçersiz Tutar! İşlem Başarısız.");
+//    }
+//    else if (withdrawAmount > balance)
+//    {
+//        Console.WriteLine("Yetersiz Bakiye! İşlem Başarısız.");
+//    }
+//    else
+//    {
+//        balance -= withdrawAmount;
+//        Console.WriteLine($"İşlem Başarılı! Kalan Bakiye: {balance}");
+//    }
+
+//}
+
+//else if (choice == 2)
+//{ Console.WriteLine("Lütfen Yatırmak İstediğiniz Tutarı Giriniz: "); 
+//    double depositAmount = Convert.ToDouble(Console.ReadLine());
+//    balance += depositAmount;
+//    Console.WriteLine($"İşlem Başarılı! Yeni Bakiye: {balance}");
+//}
+//else if (choice == 3)
+//{
+//    Console.WriteLine($"Mevcut Bakiye: {balance}");
+//}
+//else
+//{
+//    Console.WriteLine("Geçersiz Seçim! Lütfen 1, 2 veya 3 numaralı işlemlerden birini seçiniz.");
+//}
+
+
+//Console.WriteLine("Lütfen bir sayı giriniz: ");
+//int number = Convert.ToInt32(Console.ReadLine());
+
+//int counter = 1;
+
+//while (counter <= number)
+//{
+//    Console.WriteLine();
+//    Console.WriteLine(counter);
+//    counter++;
+//}
+
+
 Console.WriteLine("ALPERENBANKA HOŞGELDİNİZ...");
 Console.WriteLine("Lütfen yapmak istediğiniz işlemi seçiniz: ");
 
@@ -96,46 +161,65 @@ Console.WriteLine();
 
 double balance = 10000;
 
-Console.WriteLine("1- Para Çekme");
-Console.WriteLine("2- Para Yatırma");
-Console.WriteLine("3- Bakiye Görüntüleme");
+while (true)
+{
 
-Console.WriteLine();
+    Console.WriteLine("1- Para Çekme");
+    Console.WriteLine("2- Para Yatırma");
+    Console.WriteLine("3- Bakiye Görüntüleme");
+    Console.WriteLine("4- Menüden Çıkış");
 
-int choice = Convert.ToInt32(Console.ReadLine());   
+    Console.WriteLine();
 
-if (choice == 1)
+    int choice = Convert.ToInt32(Console.ReadLine());
 
-    { Console.WriteLine("Çekmek İstediğiniz Tutarı Giriniz: "); 
-    double withdrawAmount = Convert.ToDouble(Console.ReadLine()); 
+    if (choice == 1)
 
-    if (withdrawAmount < 0)
     {
-        Console.WriteLine("Geçersiz Tutar! İşlem Başarısız.");
+        Console.WriteLine("Çekmek İstediğiniz Tutarı Giriniz: ");
+        double withdrawAmount = Convert.ToDouble(Console.ReadLine());
+
+        if (withdrawAmount <= 0)
+        {
+            Console.WriteLine("Geçersiz Tutar! İşlem Başarısız.");
+        }
+        else if (withdrawAmount > balance)
+        {
+            Console.WriteLine("Yetersiz Bakiye! İşlem Başarısız.");
+        }
+        else
+        {
+            balance -= withdrawAmount;
+            Console.WriteLine($"İşlem Başarılı! Kalan Bakiye: {balance}");
+        }
+
     }
-    else if (withdrawAmount > balance)
+
+    else if (choice == 2)
     {
-        Console.WriteLine("Yetersiz Bakiye! İşlem Başarısız.");
+        Console.WriteLine("Lütfen Yatırmak İstediğiniz Tutarı Giriniz: ");
+        double depositAmount = Convert.ToDouble(Console.ReadLine());
+        if (depositAmount <= 0)
+        {
+            Console.WriteLine("Geçersiz Tutar! İşlem Başarısız.");
+        }
+        else
+        {
+            balance += depositAmount;
+            Console.WriteLine($"İşlem Başarılı! Yeni Bakiye: {balance}");
+        }
+    }
+    else if (choice == 3)
+    {
+        Console.WriteLine($"Mevcut Bakiye: {balance}");
+    }
+    else if (choice == 4)
+    {
+        Console.WriteLine("Menüden çıkılıyor...");
+        break;
     }
     else
     {
-        balance -= withdrawAmount;
-        Console.WriteLine($"İşlem Başarılı! Kalan Bakiye: {balance}");
+        Console.WriteLine("Geçersiz Seçim! Lütfen 1, 2, 3 veya 4 numaralı işlemlerden birini seçiniz.");
     }
-
-}
-
-else if (choice == 2)
-{ Console.WriteLine("Lütfen Yatırmak İstediğiniz Tutarı Giriniz: "); 
-    double depositAmount = Convert.ToDouble(Console.ReadLine());
-    balance += depositAmount;
-    Console.WriteLine($"İşlem Başarılı! Yeni Bakiye: {balance}");
-}
-else if (choice == 3)
-{
-    Console.WriteLine($"Mevcut Bakiye: {balance}");
-}
-else
-{
-    Console.WriteLine("Geçersiz Seçim! Lütfen 1, 2 veya 3 numaralı işlemlerden birini seçiniz.");
 }
